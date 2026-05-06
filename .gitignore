@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+
+# Environment
+.env
+
+# Playwright
+playwright_profile/
+playwright_browsers/
+debug/
+
+# macOS
+.DS_Store

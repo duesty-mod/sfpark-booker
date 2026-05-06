@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sfpark.booker</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/duesty/sfpark-booker/run_booker.sh</string>
+    <!-- Add live flag below to submit payment; default is debug (no payment) -->
+    <string>--live</string>
+  </array>
+
+  <!-- Run every Wednesday at 9:50 AM local time (PT) -->
+  <!-- Starts 9 min early so the browser/session is warm by 9:59 -->
+  <!-- launchd weekday: 0=Sun 1=Mon 2=Tue 3=Wed 4=Thu 5=Fri 6=Sat -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>3</integer>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>50</integer>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/duesty/sfpark-booker</string>
+
+  <key>StandardOutPath</key>
+  <string>/Users/duesty/sfpark-booker/logs/launchd.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/Users/duesty/sfpark-booker/logs/launchd.log</string>
+
+  <!-- Keep the job alive on unexpected crashes (not for intentional exits) -->
+  <key>KeepAlive</key>
+  <false/>
+
+  <!-- Only run when the user is logged in -->
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
